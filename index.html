@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>VUE</title>
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/estilos.css" />
+        <!-- <script src="https://unpkg.com/axios@1.13.2/dist/axios.min.js"></script> -->
+        
+    </head>
+    <body>
+        <header class="bg-success text-center text-white">
+            <span class="h2">VUE</span>
+        </header>
+
+        <section class="container-fluid text-center" id="contenedor">
+            <div class="row">
+                <h2 class="col-12">Usuarios</h2>
+                <div class="card col-2 p-3" v-for="personaje in peronajesFiltrados" :key="personaje.id" class="col-md-6 offset-md-3">
+                    <img class="card-img-top" :src="personaje.image">
+                    <div class="card-body">
+                        <h5>Nombre: {{personaje.name}}</h5>
+                        <h5>Ki: {{personaje.ki}}</h5>
+                        <h5>Raza: {{personaje.race}}</h5>
+                        <a href="#" class="btn btn-primary" @click="mostrarDetalles(personaje)">Ver más ...</a>
+
+                    </div>
+                </div>
+            </div> 
+        <br>  
+        <div class="col-md-4" v-if="personajeSeleccionado">
+        <div class="card mt-3 shadow">
+            <img :src="personajeSeleccionado.image"
+                 class="card-img-top">
+
+            <div class="card-body">
+                <h4>{{ personajeSeleccionado.name }}</h4>
+                <p><strong>Ki:</strong> {{ personajeSeleccionado.ki }}</p>
+                <p><strong>Raza:</strong> {{ personajeSeleccionado.race }}</p>
+                <p><strong>Género:</strong> {{ personajeSeleccionado.gender }}</p>
+                <p><strong>Afiliación:</strong> {{ personajeSeleccionado.affiliation }}</p>
+            </div>
+        </div>
+    </div>
+    <br>
+        <div>
+            <button class="btn btn-primary" @click="filtrarPersonaje('Saiyan')">Saiyan</button>
+            <button class="btn btn-primary" @click="filtrarPersonaje('Human')">Human</button>
+            <button class="btn btn-primary" @click="filtrarPersonaje('Android')">Android</button>
+            <button class="btn btn-primary" @click="filtrarPersonaje('Frieza')">Frieza</button>
+            <button class="btn btn-primary" @click="filtrarPersonaje('Namekian')">Namekian</button>
+        </div>
+        <br>
+        <div class="bg-dark text-center text-white">
+            <span class="h2">Frameworks</span>
+        </div>
+       </section>
+
+        <script src="js/vue3.js"></script>
+        <script src="js/axios.min.js"></script>
+        <!--https://github.com/axios/axios-->
+        <script src="js/funciones.js"></script>
+    </body>
+</html>
